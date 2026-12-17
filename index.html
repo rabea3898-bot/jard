@@ -2,20 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>جرد — قرمشيات أم يزن</title>
-<meta name="theme-color" content="#d9731a">
-<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F3864">
+<title>جرد — قرمشيات أم يزن</title>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.9/dist/iife/reader/index.js"></script>
 <style>
 *{box-sizing:border-box;font-family:'El Messiri',sans-serif}
 body{margin:0;background:#fff7ea;color:#2b2b2b;font-size:17px}
-.wrap{max-width:560px;margin:0 auto;padding:10px 12px 40px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-header img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff}
-header h1{font-size:20px;margin:0;color:#7a3b00}
-header small{display:block;color:#8a6a4a;font-size:13px}
+header{background:#1F3864;color:#fff;padding:14px 12px;text-align:center}
+header .logo{display:block;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+header h1{margin:0;font-size:21px}
+header small{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.credit{background:#e8a92e;color:#1F3864;text-align:center;padding:9px 10px;font-size:16px;font-weight:700;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:10px 12px 20px}
 .bar{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .who{font-weight:700}
 .link{background:none;border:none;color:#b35c00;text-decoration:underline;font-size:14px;padding:0 4px}
@@ -25,31 +26,33 @@ header small{display:block;color:#8a6a4a;font-size:13px}
 .sw.on{background:#2e9d4f}.sw.on:after{right:27px}
 .card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 5px rgba(0,0,0,.1)}
 .btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:19px;font-weight:700;margin:8px 0;color:#fff;background:#d9731a}
-.btn.g{background:#2e9d4f}.btn.b{background:#3c6fb5}.btn.gr{background:#9a9a9a}.btn.r{background:#c0392b}
+.btn.g{background:#2e9d4f}.btn.b{background:#3c6fb5}.btn.gr{background:#9a9a9a}.btn.lt{background:#f3e6d3;color:#7a3b00;font-size:16px;padding:11px}
 .btn:disabled{opacity:.5}
 .row{display:flex;gap:8px}.row .btn{flex:1}
-input[type=text],input[type=number],input[type=search]{width:100%;font-size:20px;padding:12px;border:2px solid #e0c9a8;border-radius:12px;margin:6px 0;background:#fffdf9}
+input[type=text],input[type=search],input.num{width:100%;font-size:20px;padding:12px;border:2px solid #e0c9a8;border-radius:12px;margin:6px 0;background:#fffdf9}
 input:focus{outline:none;border-color:#d9731a}
 #qty{font-size:30px;text-align:center;font-weight:700}
-video{width:100%;display:block;background:#000}
-.scanbox{position:relative;border-radius:12px;overflow:hidden;background:#000}
-body.cam{overflow:hidden}
-body.cam #camBox{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;border-radius:0}
-body.cam #camBox video{width:100%;height:100%;object-fit:cover}
+/* الكاميرا بملء الشاشة */
+#camBox{position:fixed;inset:0;z-index:50;background:#000}
+#camBox video{width:100%;height:100%;object-fit:cover;display:block}
 .sweep{position:absolute;left:0;right:0;height:70px;top:-70px;background:linear-gradient(to bottom,rgba(255,170,0,0),rgba(255,170,0,.35));border-bottom:3px solid #ffb300;box-shadow:0 6px 14px rgba(255,179,0,.6);animation:sweep 2.2s linear infinite;pointer-events:none}
-.scanbox.paused .sweep{display:none}
+#camBox.paused .sweep{display:none}
 @keyframes sweep{0%{top:-70px}100%{top:100%}}
+.aim{position:absolute;left:6%;right:6%;top:50%;height:34%;transform:translateY(-50%);border:3px solid rgba(255,255,255,.85);border-radius:14px;box-shadow:0 0 0 2000px rgba(0,0,0,.22);pointer-events:none}
+#camBox.paused .aim{border-color:#3ddc84}
 #dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.35);z-index:3}
-.camtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px;z-index:4}
-.cbtn{width:46px;height:46px;border-radius:50%;border:none;font-size:22px;background:rgba(0,0,0,.45);color:#fff}
-#bTorch.on{background:#ffd54a;color:#000}
-.chip{border:none;border-radius:20px;padding:8px 14px;background:rgba(0,0,0,.45);color:#fff;font-size:15px}
-.camhint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:16px;text-shadow:0 1px 4px #000;z-index:2}
-body.cam #cItem{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;border-radius:20px 20px 0 0;max-height:75vh;overflow:auto;box-shadow:0 -6px 24px rgba(0,0,0,.35);padding-bottom:20px}
+.camtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;padding-top:max(12px,env(safe-area-inset-top));z-index:4}
+.cbtn{min-width:46px;height:46px;border-radius:23px;border:none;font-size:20px;background:rgba(0,0,0,.5);color:#fff;padding:0 10px}
+.cbtn.on{background:#ffd54a;color:#000}
+.chip{border:none;border-radius:20px;padding:8px 14px;background:rgba(0,0,0,.5);color:#fff;font-size:15px}
+.camhint{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:10px;right:10px;text-align:center;color:#fff;font-size:16px;text-shadow:0 1px 4px #000;z-index:2;line-height:1.6}
+body.cam{overflow:hidden}
+body.cam #cItem{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;border-radius:20px 20px 0 0;max-height:75vh;overflow:auto;box-shadow:0 -6px 24px rgba(0,0,0,.35);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .item{font-size:23px;font-weight:700;color:#7a3b00;margin:4px 0}
 .muted{color:#8a7a6a;font-size:14px}
-.warn{background:#fff1d6;border:2px solid #f0a020;border-radius:12px;padding:10px;margin:8px 0}
-.bad{background:#fde8e6;border:2px solid #e06050;border-radius:12px;padding:10px;margin:8px 0}
+.warn{background:#fff1d6;border:2px solid #f0a020;border-radius:12px;padding:10px;margin:8px 0;line-height:1.7}
+.bad{background:#fde8e6;border:2px solid #e06050;border-radius:12px;padding:10px;margin:8px 0;line-height:1.7}
+.info{background:#e8f1fb;border:2px solid #8fb3e0;border-radius:12px;padding:10px;margin:8px 0;line-height:1.7}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2e9d4f;color:#fff;padding:12px 20px;border-radius:30px;font-size:18px;font-weight:700;display:none;z-index:99;max-width:92%;text-align:center}
 .toast.err{background:#c0392b}
 .sug{border:1px solid #eee;border-radius:10px;max-height:260px;overflow:auto}
@@ -61,18 +64,23 @@ body.cam #cItem{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;borde
 .ent.del{opacity:.5}.ent.del b{text-decoration:line-through}
 .ent .acts{display:flex;gap:6px;margin-top:6px}
 .ent .acts button{flex:1;border:none;border-radius:10px;padding:9px;font-size:16px;color:#fff}
-.hide{display:none}
-
+.hide{display:none!important}
 .brs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
 .br{padding:12px 6px;border:2px solid #e0c9a8;border-radius:12px;background:#fffdf9;font-size:17px;font-weight:600;color:#2b2b2b}
 .br.sel{background:#d9731a;color:#fff;border-color:#d9731a}
 h2{font-size:19px;margin:4px 0 8px;color:#7a3b00}
-footer{text-align:center;font-size:12px;color:#8a6a4a;margin-top:20px;line-height:1.7}
+#loading{text-align:center;padding:30px 10px;color:#7a3b00}
+footer{text-align:center;font-size:12px;color:#8a6a4a;padding:10px 10px 30px;line-height:1.7}
+footer b{display:block;font-size:14px;color:#1F3864;margin-bottom:2px}
 </style>
 </head>
 <body>
+<header><img class="logo" id="logo" alt="قرمشيات أم يزن"><h1>📦 جرد قرمشيات أم يزن</h1><small id="jardName">...</small></header>
+<div class="credit">إعداد وتصميم رابح هوساوي المدير التنفيذي ومراقب الأداء</div>
 <div class="wrap">
-<header><img id="logo" alt=""><div><h1>جرد قرمشيات أم يزن</h1><small id="jardName">...</small></div></header>
+
+<div id="loading" class="card">⏳ جاري تحميل الأصناف... (أول مرة تاخذ ثواني)</div>
+<div id="msg"></div>
 
 <!-- شاشة الاسم -->
 <div id="vName" class="card hide">
@@ -92,15 +100,20 @@ footer{text-align:center;font-size:12px;color:#8a6a4a;margin-top:20px;line-heigh
   </div>
 
   <div class="card" id="cScan">
-    <div id="camBox" class="scanbox hide"><video id="vid" playsinline muted autoplay></video><div class="sweep"></div><div id="dot" class="hide"></div>
-      <div class="camtop"><button class="cbtn" onclick="stopLive()" aria-label="إغلاق">✕</button><button class="chip" id="camDup" onclick="toggleDup()"></button><button id="bTorch" class="cbtn hide" onclick="torch()" aria-label="الفلاش">🔦</button></div>
-      <div class="camhint">وجّه الكاميرا على الباركود — يقرأ لحاله</div></div>
+    <div id="camBox" class="hide"><video id="vid" playsinline muted autoplay></video><div class="aim"></div><div class="sweep"></div><div id="dot" class="hide"></div>
+      <div class="camtop">
+        <button class="cbtn" onclick="stopLive()" aria-label="إغلاق">✕</button>
+        <button class="chip" id="camDup" onclick="toggleDup()"></button>
+        <span><button id="bZoom" class="cbtn hide" onclick="zoom()">🔍</button> <button id="bTorch" class="cbtn hide" onclick="torch()" aria-label="الفلاش">🔦</button></span>
+      </div>
+      <div class="camhint" id="camHint">وجّه الكاميرا على الباركود — يقرأ لحاله</div></div>
     <button class="btn" id="bLive" onclick="startLive()">📷 افتح الكاميرا وامسح الباركود</button>
-    <button class="btn gr hide" id="bStop" onclick="stopLive()">✖ أغلق الكاميرا</button>
-    <button class="btn b" id="bPhoto" onclick="document.getElementById('photo').click()">🖼️ صوّر الباركود صورة</button>
-    <input type="file" id="photo" accept="image/*" capture="environment" class="hide" onchange="fromPhoto(this)">
     <input type="search" id="manual" placeholder="أو اكتب الباركود / اسم الصنف" oninput="suggest(this.value)" onkeydown="if(event.key==='Enter'){manualGo()}">
     <div id="sugBox" class="sug hide"></div>
+    <details style="margin-top:6px"><summary class="muted">لو الكاميرا المباشرة ما اشتغلت</summary>
+      <button class="btn lt" onclick="document.getElementById('photo').click()">🖼️ صوّر الباركود صورة</button>
+      <input type="file" id="photo" accept="image/*" capture="environment" class="hide" onchange="fromPhoto(this)">
+    </details>
     <div id="scanMsg"></div>
   </div>
 
@@ -111,7 +124,7 @@ footer{text-align:center;font-size:12px;color:#8a6a4a;margin-top:20px;line-heigh
     <div id="itWarn"></div>
     <div id="qtyBox">
       <div class="muted" style="margin-top:8px">اكتب العدد</div>
-      <input type="number" id="qty" inputmode="decimal" step="any" min="0" onkeydown="if(event.key==='Enter'){send()}">
+      <input type="text" class="num" id="qty" inputmode="decimal" autocomplete="off" oninput="saveDraft()" onkeydown="if(event.key==='Enter'){send()}">
       <div class="row">
         <button class="btn gr" onclick="resetItem()">رجوع</button>
         <button class="btn g" id="bSend" onclick="send()">إرسال ✅</button>
@@ -126,81 +139,128 @@ footer{text-align:center;font-size:12px;color:#8a6a4a;margin-top:20px;line-heigh
     <div id="list" class="muted">...</div>
   </div>
 </div>
-
-<footer>فكرة وتصميم: الأستاذ رابح هوساوي — المدير التنفيذي ومراقب الأداء<br>مؤسسة قرمشيات أم يزن</footer>
 </div>
+<footer><b>إعداد وتصميم رابح هوساوي المدير التنفيذي ومراقب الأداء</b>مؤسسة قرمشيات أم يزن · رابط الجرد · الإصدار 2.0 · كاميرا مباشرة</footer>
 <div class="toast" id="toast"></div>
 
 <script>
-var S={branch:'',branches:[],name:'',allowDup:false,jard:'',items:[],map:{},cur:null,stream:null,det:null,zx:null,timer:null,live:false,busy:false};
-var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// ===== الاتصال بسكربت جوجل (نفس الدوال: getInit, addEntry, listEntries, updateEntry, deleteEntry) =====
+var API='https://script.google.com/macros/s/AKfycbw0yb_axPqTsrJDrQz-d4InzOdU9gs2pWdW_5XJewrpIiEHNkOi7v-rbK0AZERRrM0/exec';
+function api(fn,arg){
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,arg:arg})})
+    .then(function(r){return r.json()},function(){throw new Error('ما فيه اتصال. تأكد من الإنترنت وجرّب مرة ثانية.')})
+    .then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'صار خطأ. جرّب مرة ثانية.');return j.data});
+}
+function run(fn,arg,ok,fail){api(fn,arg).then(ok,function(e){toast('⚠️ '+(e&&e.message||e),true);if(fail)fail(e)})}
+
+var S={branch:'',branches:[],name:'',allowDup:false,jard:'',items:[],map:{},cur:null,stream:null,det:null,live:false,busy:false,ready:false};
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toDig(s){return String(s||'').replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/٫/g,'.').replace(/,/g,'.')}
 function normCode(c){c=toDig(c).replace(/\s/g,'');return c.replace(/^0+(?=\d)/,'')}
 function normAr(s){return String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
 function toast(m,err){var t=$('toast');t.textContent=m;t.className='toast'+(err?' err':'');t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},2600)}
-function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=1100;o.connect(a.destination);o.start();setTimeout(function(){o.stop();a.close()},120)}catch(e){} if(navigator.vibrate)navigator.vibrate(80)}
-var API='https://script.google.com/macros/s/AKfycbw0yb_axPqTsrJDrQz-d4InzOdU9gs2pWdW_5XJewrpIiEHNkOi7v-rbK0AZERRrM0/exec';
-function run(fn,arg,ok,fail){fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,arg:arg})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error);if(ok)ok(j.data)}).catch(function(e){toast('⚠️ '+((e&&e.message)||'تأكد من الإنترنت'),true);if(fail)fail(e)})}
+var AC=null;
+function audioUnlock(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+function beep(){try{if(AC){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=1150;g.gain.value=0.25;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+0.12)}}catch(e){}try{if(navigator.vibrate)navigator.vibrate(80)}catch(e){}}
 
-// ===== البداية =====
-run('getInit',null,function(d){
+// ===== الشعار: محفوظ في الجوال، وأول مرة ينجاب من صفحة إغلاق اليوم (نفس الموقع) أو من جوجل =====
+function setLogo(src){if(src&&/^data:image\//.test(src)){$('logo').src=src;LS.set('jard_logo',src)}}
+(function(){var l=LS.get('jard_logo');if(l){$('logo').src=l;return}
+  fetch('/eghlaq/').then(function(r){return r.text()}).then(function(t){var m=t.match(/data:image\/[a-z]+;base64,[A-Za-z0-9+\/=]+/);if(m&&!LS.get('jard_logo'))setLogo(m[0])}).catch(function(){})})();
+
+// ===== البداية: نبدأ من النسخة المحفوظة في الجوال (سريع)، ونحدّث من جوجل =====
+function applyInit(d,fromCache){
   S.jard=d.jard;$('jardName').textContent='📦 '+d.jard;
-  if(d.logo)$('logo').src=d.logo;
-  S.items=d.items;S.map={};
-  d.items.forEach(function(it,i){it.n=normAr(it.name);(it.codes||[]).forEach(function(c){S.map[normCode(c)]=i})});
-  var sd=LS.get('jard_dup');S.allowDup=sd==null?d.allowDup:sd==='1';showDup();
-  if(LS.get('jard_nolive')==='1')photoMode();
+  S.items=d.items||[];S.map={};
+  S.items.forEach(function(it,i){it.n=normAr(it.name);(it.codes||[]).forEach(function(c){S.map[normCode(c)]=i})});
+  var sd=LS.get('jard_dup');S.allowDup=sd==null?!!d.allowDup:sd==='1';showDup();
   S.branches=d.branches||[];
+  if(S.ready){if(!$('vName').classList.contains('hide'))drawBr();return}
+  S.ready=true;$('loading').classList.add('hide');
   S.name=LS.get('jard_name')||'';S.branch=LS.get('jard_branch')||'';
   if(S.branches.indexOf(S.branch)<0)S.branch='';
-  if(S.name&&S.branch)showMain();else showName();
-});
+  if(S.name&&S.branch){showMain();restoreDraft()}else showName();
+}
+(function init(){
+  var c=null;try{c=JSON.parse(LS.get('jard_init')||'null')}catch(e){}
+  if(c&&c.items&&c.items.length)applyInit(c,true);
+  api('getInit',null).then(function(d){
+    if(d.logo&&!LS.get('jard_logo'))setLogo(d.logo);
+    var keep={jard:d.jard,allowDup:d.allowDup,items:d.items,branches:d.branches};
+    LS.set('jard_init',JSON.stringify(keep));applyInit(keep,false);
+    if(S.ready&&!$('vMain').classList.contains('hide'))loadList();
+  },function(e){
+    if(!S.ready){$('loading').innerHTML='<div class="bad">'+esc(e.message||e)+'</div><button class="btn" onclick="location.reload()">🔄 جرّب مرة ثانية</button>'}
+    else toast('⚠️ ما قدرت أحدّث قائمة الأصناف، شغّال على آخر نسخة',true);
+  });
+})();
 function showName(){$('vMain').classList.add('hide');$('vName').classList.remove('hide');$('nameIn').value=S.name;S.pickBr=S.branch;drawBr();if(!S.name)$('nameIn').focus()}
 function drawBr(){$('brBox').innerHTML=S.branches.length?S.branches.map(function(b,i){return '<button class="br'+(b===S.pickBr?' sel':'')+'" onclick="pickBr('+i+')">'+esc(b)+'</button>'}).join(''):'<div class="bad">ما فيه فروع في الإعدادات.</div>'}
 function pickBr(i){S.pickBr=S.branches[i];drawBr()}
-function saveName(){var n=$('nameIn').value.trim();if(n.length<2){toast('اكتب اسمك كامل',true);return}if(!S.pickBr){toast('اختر الفرع',true);return}S.name=n;S.branch=S.pickBr;LS.set('jard_name',n);LS.set('jard_branch',S.branch);resetItem();showMain()}
+function saveName(){var n=$('nameIn').value.trim();if(n.length<2){toast('اكتب اسمك كامل',true);return}if(!S.pickBr){toast('اختر الفرع',true);return}if(S.branch!==S.pickBr)clearDraft();S.name=n;S.branch=S.pickBr;LS.set('jard_name',n);LS.set('jard_branch',S.branch);resetItem();showMain()}
 function changeName(){stopLive();showName()}
 function showMain(){$('vName').classList.add('hide');$('vMain').classList.remove('hide');$('whoTxt').textContent=S.name;$('brTxt').textContent=S.branch;loadList()}
 function showDup(){$('dupSw').className='sw'+(S.allowDup?' on':'');$('dupTxt').textContent=S.allowDup?'مسموح':'ممنوع';$('camDup').textContent='تكرار: '+(S.allowDup?'مسموح':'ممنوع')}
 function toggleDup(){S.allowDup=!S.allowDup;LS.set('jard_dup',S.allowDup?'1':'0');showDup();toast(S.allowDup?'تكرار الصنف: مسموح':'تكرار الصنف: ممنوع')}
 
-// ===== الكاميرا (1.3: سريعة زي مسدس الكاشير) =====
-var FMT=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','codabar','qr_code'];
+// ===== الحفظ التلقائي في الجوال: الصنف اللي تجرده والعدد اللي كتبته =====
+function saveDraft(){if(!S.cur||S.cur.unknown)return;LS.set('jard_draft',JSON.stringify({b:S.branch,cur:S.cur,qty:$('qty').value,t:Date.now()}))}
+function clearDraft(){LS.del('jard_draft')}
+function restoreDraft(){
+  var d=null;try{d=JSON.parse(LS.get('jard_draft')||'null')}catch(e){}
+  if(!d||!d.cur||d.b!==S.branch||Date.now()-d.t>12*3600e3){clearDraft();return}
+  var i=d.cur.i;if(i==null||!S.items[i]||S.items[i].name!==d.cur.name){i=-1;for(var k=0;k<S.items.length;k++)if(S.items[k].name===d.cur.name){i=k;break}}
+  if(i<0){clearDraft();return}
+  S.cur={learn:d.cur.learn||'',code:d.cur.code};if(d.cur.learn)S.cur.unknown=true;
+  pick(i,d.cur.code);$('qty').value=d.qty||'';saveDraft();
+  $('itWarn').innerHTML='<div class="info">♻️ رجّعت لك الصنف اللي كنت تجرده قبل ما تنقفل الصفحة. كمّل واضغط «إرسال».</div>';
+}
+
+// ===== الكاميرا المباشرة (سريعة زي مسدس الكاشير) =====
+var BD_FMT=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','codabar','qr_code'];
+var ZX_FMT=['EAN-13','EAN-8','UPC-A','UPC-E','Code128','Code39','Code93','ITF','Codabar','QRCode'];
+var ZX_FAST={formats:ZX_FMT,tryHarder:true,tryRotate:false,tryInvert:false,tryDownscale:true,maxNumberOfSymbols:1};
+var ZX_FULL={formats:ZX_FMT,tryHarder:true,tryRotate:true,tryInvert:false,tryDownscale:true,maxNumberOfSymbols:1};
+var ZX_PHOTO={formats:ZX_FMT,tryHarder:true,tryRotate:true,tryInvert:true,tryDownscale:true,maxNumberOfSymbols:1};
+function prepZX(){try{if(typeof ZXingWASM!=='undefined'&&ZXingWASM.prepareZXingModule){var p=ZXingWASM.prepareZXingModule({fireImmediately:true});if(p&&p.catch)p.catch(function(){})}}catch(e){}}
+prepZX();
+function camHint(t){$('camHint').innerHTML=t}
 function startLive(){
+  audioUnlock();
   if(S.stream){resumeScan();return}
   $('scanMsg').innerHTML='';
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){noLive();return}
-  var v=$('vid');
-  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false}).then(function(st){
-    S.stream=st;v.srcObject=st;v.play();
-    var tr=st.getVideoTracks()[0];S.track=tr;S.torchOn=false;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camFail('NotSupported');return}
+  $('bLive').disabled=true;$('bLive').textContent='⏳ أفتح الكاميرا...';
+  navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}}).then(function(st){
+    var v=$('vid');S.stream=st;S.track=st.getVideoTracks()[0];S.torchOn=false;S.zoomOn=false;
+    v.srcObject=st;v.muted=true;v.setAttribute('playsinline','');var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});
     try{
-      var cap=tr.getCapabilities?tr.getCapabilities():{},adv={};
+      var cap=S.track.getCapabilities?S.track.getCapabilities():{};S.cap=cap||{};var adv={};
       if(cap.focusMode&&cap.focusMode.indexOf('continuous')>=0)adv.focusMode='continuous';
-      if(cap.zoom&&cap.zoom.max>=1.5)adv.zoom=Math.max(cap.zoom.min,1.5);
-      if(Object.keys(adv).length)tr.applyConstraints({advanced:[adv]}).catch(function(){});
-      if(cap.torch)$('bTorch').classList.remove('hide');
-    }catch(e){}
-    if('BarcodeDetector' in window){
-      try{BarcodeDetector.getSupportedFormats().then(function(f){var ok=FMT.filter(function(x){return f.indexOf(x)>=0});if(ok.length)S.det=new BarcodeDetector({formats:ok})}).catch(function(){})}catch(e){}
-    }
-    if(window.ZXing){
-      try{var F=ZXing.BarcodeFormat,h=new Map();
-      h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39,F.CODE_93,F.ITF,F.CODABAR,F.QR_CODE]);
-      S.zr=new ZXing.MultiFormatReader();S.zr.setHints(h)}catch(e){S.zr=null}
-    }
+      if(Object.keys(adv).length)S.track.applyConstraints({advanced:[adv]}).catch(function(){});
+      $('bZoom').classList.toggle('hide',!(cap.zoom&&cap.zoom.max>=1.8));
+      $('bTorch').classList.toggle('hide',!cap.torch);
+    }catch(e){S.cap={}}
+    S.det=null;
+    if('BarcodeDetector' in window){try{BarcodeDetector.getSupportedFormats().then(function(f){var ok=BD_FMT.filter(function(x){return f.indexOf(x)>=0});if(ok.length)S.det=new BarcodeDetector({formats:ok})}).catch(function(){})}catch(e){}}
+    $('bLive').disabled=false;$('bLive').textContent='📷 افتح الكاميرا وامسح الباركود';
     resumeScan();
-  }).catch(function(e){noLive()});
+  }).catch(function(e){camFail(e&&e.name)});
+}
+function camFail(name){
+  stopLive();$('bLive').disabled=false;$('bLive').textContent='📷 افتح الكاميرا وامسح الباركود';
+  if(name==='NotAllowedError'||name==='SecurityError')$('scanMsg').innerHTML='<div class="bad">الجوال ما سمح للصفحة تفتح الكاميرا.<br>عشان تسمح لها: اضغط زر <b>«aA»</b> (أو القفل 🔒) جنب الرابط فوق ← <b>إعدادات الموقع</b> ← <b>الكاميرا</b> ← <b>«سماح»</b>، وبعدين حدّث الصفحة.<br>وإلى ذاك الوقت تقدر تكتب الباركود أو اسم الصنف، أو تصوّره صورة.</div>';
+  else $('scanMsg').innerHTML='<div class="bad">الكاميرا المباشرة ما اشتغلت في هذا الجوال. اكتب الباركود أو اسم الصنف، أو افتح «لو الكاميرا المباشرة ما اشتغلت» وصوّره صورة.</div>';
 }
 function resumeScan(){
   if(!S.stream)return;
-  S.live=true;S.busyDec=false;
+  S.live=true;S.busyDec=false;S.n=0;S.t0=Date.now();S.stage=0;S.cand=null;
   document.body.classList.add('cam');
   var cb=$('camBox');cb.classList.remove('hide');cb.classList.remove('paused');$('dot').classList.add('hide');
-  $('bLive').classList.add('hide');$('bStop').classList.remove('hide');
-  var v=$('vid');if(v.paused)v.play();
+  camHint('وجّه الكاميرا على الباركود — يقرأ لحاله');
+  var v=$('vid');if(v.paused){var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}
   cancelAnimationFrame(S.raf);S.raf=requestAnimationFrame(scanTick);
 }
 function pauseScan(pt){
@@ -209,63 +269,72 @@ function pauseScan(pt){
   if(pt&&S.stream&&v.videoWidth){var W=cb.clientWidth,H=cb.clientHeight,s=Math.max(W/v.videoWidth,H/v.videoHeight);
     d.style.left=(pt.x*s+(W-v.videoWidth*s)/2)+'px';d.style.top=(pt.y*s+(H-v.videoHeight*s)/2)+'px';d.classList.remove('hide')}
 }
+function hintByTime(){
+  var s=(Date.now()-S.t0)/1000;
+  if(S.stage<1&&s>6){S.stage=1;camHint('قرّب الجوال أو بعّده شوي لين يصير الباركود واضح، وخلّ يدك ثابتة')}
+  else if(S.stage<2&&s>15){S.stage=2;camHint(!$('bZoom').classList.contains('hide')?'جرّب زر «🔍» للتقريب، أو 🔦 لو المكان مظلم':'بعّد الجوال شوي، وتأكد ما فيه لمعة على الباركود')}
+  else if(S.stage<3&&s>30){S.stage=3;camHint('ما زبط؟ سكّر الكاميرا ✕ واكتب رقم الباركود أو اسم الصنف')}
+}
 function scanTick(){
   if(!S.live)return;
   S.raf=requestAnimationFrame(scanTick);
   var v=$('vid');
   if(S.busyDec||v.readyState<2||!v.videoWidth)return;
-  S.busyDec=true;
-  var done=function(code,pt){S.busyDec=false;if(code&&S.live)gotCode(code,pt)};
-  if(S.det){S.det.detect(v).then(function(r){if(r&&r.length){var b=r[0].boundingBox;done(r[0].rawValue,b?{x:b.x+b.width/2,y:b.y+b.height/2}:null)}else done('')}).catch(function(){done('')});return}
-  if(!S.zr){done('');return}
-  var vw=v.videoWidth,vh=v.videoHeight,sc=Math.min(1,1280/Math.max(vw,vh)),w=Math.round(vw*sc),h=Math.round(vh*sc),rot=((S.fr=(S.fr||0)+1)%3)===2;
-  var c=S.cv||(S.cv=document.createElement('canvas')),g;
-  if(rot){c.width=h;c.height=w;g=c.getContext('2d',{willReadFrequently:true});g.translate(h,0);g.rotate(Math.PI/2);g.drawImage(v,0,0,w,h);g.setTransform(1,0,0,1,0,0)}
-  else{c.width=w;c.height=h;g=c.getContext('2d',{willReadFrequently:true});g.drawImage(v,0,0,w,h)}
-  try{var res=S.zr.decodeWithState(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c))));
-    var ps=res.getResultPoints()||[],x=0,y=0,pt=null;ps.forEach(function(q){x+=q.getX();y+=q.getY()});
-    if(ps.length){x/=ps.length;y/=ps.length;pt=rot?{x:y/sc,y:(h-x)/sc}:{x:x/sc,y:y/sc}}
-    done(res.getText(),pt)}catch(e){done('')}
+  hintByTime();
+  S.busyDec=true;S.n++;
+  decodeFrame(v).then(function(r){S.busyDec=false;if(r&&r.text&&S.live)liveHit(r)},function(){S.busyDec=false});
+}
+// كل إطار: BarcodeDetector (لو موجود) بالتناوب مع ZXing — الشريط الأوسط سريع، وكل إطار رابع الصورة كاملة مع التدوير
+function decodeFrame(v){
+  if(S.det&&S.n%2===0)return S.det.detect(v).then(function(r){if(r&&r.length){var b=r[0].boundingBox;return{text:r[0].rawValue,fmt:r[0].format,pt:b?{x:b.x+b.width/2,y:b.y+b.height/2}:null}}return null}).catch(function(){return null});
+  if(typeof ZXingWASM==='undefined')return Promise.resolve(null);
+  var vw=v.videoWidth,vh=v.videoHeight,full=(S.n%4===0),sx,sy,sw,sh;
+  if(full){sx=0;sy=0;sw=vw;sh=vh}
+  else{sx=0;sw=vw;sh=Math.round(vh*0.4);sy=Math.round((vh-sh)/2)} // الشريط الأوسط (نفس المربع اللي على الشاشة)
+  var sc=Math.min(1,1280/Math.max(sw,sh));
+  var c=S.cv||(S.cv=document.createElement('canvas')),g=S.g||(S.g=c.getContext('2d',{willReadFrequently:true}));
+  c.width=Math.round(sw*sc);c.height=Math.round(sh*sc);
+  g.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
+  var id=g.getImageData(0,0,c.width,c.height);
+  return ZXingWASM.readBarcodes(id,full?ZX_FULL:ZX_FAST).then(function(r){
+    var x=r&&r[0];if(!x||!x.isValid)return null;
+    var p=x.position,pt=null;if(p&&p.topLeft){pt={x:sx+((p.topLeft.x+p.bottomRight.x)/2)/sc,y:sy+((p.topLeft.y+p.bottomRight.y)/2)/sc}}
+    return{text:x.text,fmt:x.format,pt:pt};
+  }).catch(function(){return null});
+}
+// الأنواع اللي ما فيها رقم تحقق (ITF/Code39/Codabar) لازم تنقري مرتين متتاليات عشان ما يطلع رقم غلط
+function liveHit(r){
+  var weak=/itf|code.?39|codabar/i.test(String(r.fmt||''));
+  if(weak){if(!S.cand||S.cand.text!==r.text||Date.now()-S.cand.t>1500){S.cand={text:r.text,t:Date.now()};return}}
+  S.cand=null;gotCode(r.text,r.pt);
 }
 function torch(){if(!S.track)return;S.torchOn=!S.torchOn;S.track.applyConstraints({advanced:[{torch:S.torchOn}]}).catch(function(){});$('bTorch').classList.toggle('on',S.torchOn)}
+function zoom(){if(!S.track||!S.cap||!S.cap.zoom)return;S.zoomOn=!S.zoomOn;var z=S.zoomOn?Math.min(S.cap.zoom.max,2):Math.max(S.cap.zoom.min||1,1);S.track.applyConstraints({advanced:[{zoom:z}]}).catch(function(){});$('bZoom').classList.toggle('on',S.zoomOn)}
 function stopLive(){
   S.live=false;cancelAnimationFrame(S.raf);
   if(S.stream){S.stream.getTracks().forEach(function(t){t.stop()});S.stream=null;S.track=null}
+  try{$('vid').srcObject=null}catch(e){}
   document.body.classList.remove('cam');$('dot').classList.add('hide');
-  $('bTorch').classList.add('hide');
-  $('camBox').classList.add('hide');$('bLive').classList.remove('hide');$('bStop').classList.add('hide');
+  $('bTorch').classList.add('hide');$('bZoom').classList.add('hide');$('bTorch').classList.remove('on');$('bZoom').classList.remove('on');
+  $('camBox').classList.add('hide');
 }
-function noLive(){LS.set('jard_nolive','1');photoMode();$('scanMsg').innerHTML='<div class="warn">الكاميرا المباشرة ما تشتغل في هذا الجوال، فصار الزر البرتقالي <b>«📷 صوّر الباركود»</b>: اضغطه وصوّر الباركود قريب وواضح.</div>'}
-// 1.5: الآيفون ما يسمح بالكاميرا المباشرة داخل صفحات جوجل، فالزر البرتقالي يفتح كاميرا الجوال (صورة) على طول
-function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
-function photoMode(){S.photo=true;var b=$('bLive');b.innerHTML='📷 صوّر الباركود';b.onclick=function(){$('photo').click()};$('bPhoto').classList.add('hide')}
+document.addEventListener('visibilitychange',function(){if(document.hidden&&S.stream)stopLive()});
+
+// ===== صورة (احتياط) =====
 function fromPhoto(inp){
   var f=inp.files&&inp.files[0];inp.value='';if(!f)return;
   $('scanMsg').innerHTML='<div class="muted">⏳ أقرأ الباركود...</div>';
-  var img=new Image();img.onload=function(){
-    var W=img.naturalWidth,H=img.naturalHeight,done=false;
-    var ok=function(t){if(done)return;done=true;$('scanMsg').innerHTML='';gotCode(t)};
-    var fail=function(){if(done)return;done=true;$('scanMsg').innerHTML='<div class="bad">ما قدرت أقرأ الباركود. قرّب الجوال (شبر تقريباً) وخلّ الباركود واضح بدون لمعة، وصوّر مرة ثانية — أو اكتب رقمه تحت.</div>'};
-    var cv=function(sx,sy,sw,sh,maxW,rot){var sc=Math.min(1,maxW/Math.max(sw,sh)),w=Math.round(sw*sc),h=Math.round(sh*sc),c=document.createElement('canvas'),g;
-      if(rot){c.width=h;c.height=w;g=c.getContext('2d');g.translate(h,0);g.rotate(Math.PI/2)}else{c.width=w;c.height=h;g=c.getContext('2d')}
-      g.drawImage(img,sx,sy,sw,sh,0,0,w,h);return c};
-    var tries=[function(){return cv(0,0,W,H,1600)},function(){return cv(0,H*0.25,W,H*0.5,2400)},function(){return cv(W*0.1,H*0.3,W*0.8,H*0.4,2000)},function(){return cv(0,0,W,H,1600,true)},function(){return cv(W*0.25,0,W*0.5,H,2400,true)}];
-    var zr=null;
-    if(window.ZXing){try{var F=ZXing.BarcodeFormat,hn=new Map();
-      hn.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39,F.CODE_93,F.ITF,F.CODABAR,F.QR_CODE]);
-      hn.set(ZXing.DecodeHintType.TRY_HARDER,true);zr=new ZXing.MultiFormatReader();zr.setHints(hn)}catch(e){zr=null}}
-    var i=0;
-    var next=function(){
-      if(done)return;
-      if(!zr||i>=tries.length){fail();return}
-      var c=tries[i++]();
-      try{var r=zr.decodeWithState(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c))));ok(r.getText());return}catch(e){}
-      setTimeout(next,0);
-    };
-    if('BarcodeDetector' in window){try{new BarcodeDetector().detect(img).then(function(r){if(r&&r.length)ok(r[0].rawValue);else next()}).catch(next)}catch(e){next()}}else next();
-  };
-  img.onerror=function(){$('scanMsg').innerHTML='<div class="bad">الصورة ما انفتحت، جرّب مرة ثانية.</div>'};
-  img.src=URL.createObjectURL(f);
+  var fail=function(){$('scanMsg').innerHTML='<div class="bad">ما قدرت أقرأ الباركود. قرّب الجوال (شبر تقريباً) وخلّ الباركود واضح بدون لمعة، وصوّر مرة ثانية — أو اكتب رقمه.</div>'};
+  if(typeof ZXingWASM==='undefined'){fail();return}
+  ZXingWASM.readBarcodes(f,ZX_PHOTO).then(function(r){
+    var x=r&&r.filter(function(a){return a.isValid})[0];
+    if(x){$('scanMsg').innerHTML='';gotCode(x.text);return}
+    var img=new Image();img.onload=function(){
+      var W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas'),sc=Math.min(1,2400/W);
+      c.width=Math.round(W*sc);c.height=Math.round(H*0.5*sc);c.getContext('2d').drawImage(img,0,H*0.25,W,H*0.5,0,0,c.width,c.height);
+      ZXingWASM.readBarcodes(c.getContext('2d').getImageData(0,0,c.width,c.height),ZX_PHOTO).then(function(r2){var y=r2&&r2.filter(function(a){return a.isValid})[0];if(y){$('scanMsg').innerHTML='';gotCode(y.text)}else fail()},fail);
+    };img.onerror=fail;img.src=URL.createObjectURL(f);
+  },fail);
 }
 
 // ===== الصنف =====
@@ -274,8 +343,8 @@ function gotCode(code,pt){
   var now=Date.now();if(S.stream&&code===S.lastCode&&now-S.lastAt<2500)return;S.lastCode=code;S.lastAt=now;
   beep();pauseScan(pt);
   var k=normCode(code),i=S.map[k];
-  if(i!=null){pick(i,code)}
-  else{unknown(code)}
+  S.cur=null;
+  if(i!=null)pick(i,code);else unknown(code);
 }
 function unknown(code){
   S.cur={code:code,unknown:true};
@@ -284,7 +353,7 @@ function unknown(code){
   $('itInfo').textContent='الباركود: '+code;
   $('itWarn').innerHTML='<div class="warn">اكتب اسم الصنف تحت واختاره من القائمة، وبحفظه لهذا الباركود عشان المرة الجاية يطلع لحاله.</div><input type="search" id="unkQ" placeholder="اسم الصنف" oninput="suggest(this.value,\'unk\')"><div id="unkSug" class="sug hide"></div>';
   $('qtyBox').classList.add('hide');
-  $('unkQ').focus();
+  setTimeout(function(){var u=$('unkQ');if(u)u.focus()},200);
 }
 function pick(i,code){
   var it=S.items[i],learn=S.cur&&S.cur.unknown?S.cur.code:'';
@@ -294,10 +363,11 @@ function pick(i,code){
   $('itName').textContent=it.name;
   $('itInfo').textContent=(it.cat?'التصنيف: '+it.cat+' · ':'')+'الباركود: '+S.cur.code;
   $('itWarn').innerHTML='';$('qty').value='';
-  $('cItem').scrollIntoView({behavior:'smooth',block:'start'});
+  saveDraft();
+  if(!S.stream)$('cItem').scrollIntoView({behavior:'smooth',block:'start'});
   setTimeout(function(){$('qty').focus()},250);
 }
-function resetItem(){S.cur=null;$('cItem').classList.add('hide');$('itWarn').innerHTML='';$('qty').value='';$('cScan').scrollIntoView({behavior:'smooth'});if(S.stream&&!S.live)resumeScan()}
+function resetItem(){S.cur=null;clearDraft();$('cItem').classList.add('hide');$('itWarn').innerHTML='';$('qty').value='';if(S.stream&&!S.live)resumeScan();else if(!S.stream)$('cScan').scrollIntoView({behavior:'smooth'})}
 function suggest(v,where){
   var box=where==='unk'?$('unkSug'):$('sugBox');v=normAr(toDig(v));
   if(v.length<2){box.classList.add('hide');return}
@@ -318,39 +388,41 @@ function send(mode,targetId){
   if(!S.cur||S.cur.unknown||S.busy)return;
   var q=parseFloat(toDig($('qty').value));
   if(isNaN(q)||q<0){toast('اكتب العدد',true);$('qty').focus();return}
-  S.busy=true;$('bSend').disabled=true;
+  S.busy=true;$('bSend').disabled=true;saveDraft();
+  var name=S.cur.name;
   run('addEntry',{branch:S.branch,by:S.name,code:S.cur.code,item:S.cur.name,cat:S.cur.cat,qty:q,allowDup:S.allowDup,mode:mode||'new',target:targetId||null,learn:S.cur.learn||''},function(r){
     S.busy=false;$('bSend').disabled=false;
     if(r.dup){
       var e=r.dup;
-      $('itWarn').innerHTML='<div class="warn">⚠️ هذا الصنف مجرود قبل:<br><b>العدد '+esc(e.qty)+'</b> — بواسطة '+esc(e.by)+' ('+esc(e.time)+')<br>وش تبغى تسوي؟</div>'+
+      $('itWarn').innerHTML='<div class="warn">⚠️ هذا الصنف مجرود قبل في '+esc(S.branch)+':<br><b>العدد '+esc(e.qty)+'</b> — بواسطة '+esc(e.by)+' ('+esc(e.time)+')<br>وش تبغى تسوي؟</div>'+
         '<div class="row"><button class="btn g" onclick="send(\'add\','+e.id+')">➕ أضف على العدد ('+(Number(e.qty)+q)+')</button></div>'+
         '<div class="row"><button class="btn b" onclick="send(\'replace\','+e.id+')">✏️ استبدل العدد بـ '+q+'</button><button class="btn gr" onclick="resetItem()">إلغاء</button></div>';
       return;
     }
-    toast('تم ✅ '+S.cur.name+' × '+r.qty);
+    if(S.cur&&S.cur.learn){S.map[normCode(S.cur.learn)]=S.cur.i;LS.del('jard_init')}
+    toast('تم ✅ '+name+' × '+r.qty);
     resetItem();loadList();
-  },function(){S.busy=false;$('bSend').disabled=false});
+  },function(){S.busy=false;$('bSend').disabled=false;$('itWarn').innerHTML='<div class="bad">ما انرسل. الصنف والعدد محفوظين في جوالك — تأكد من الإنترنت واضغط «إرسال» مرة ثانية.</div>'});
 }
 
-// ===== القائمة والبحث =====
+// ===== القائمة والبحث (إدخالات الفرع بس) =====
 var lt;function debList(){clearTimeout(lt);lt=setTimeout(loadList,350)}
 var listSeq=0;
 function loadList(){
   var my=++listSeq;
-  run('listEntries',{branch:S.branch,q:$('q').value,by:$('mine').checked?S.name:''},function(r){
+  api('listEntries',{branch:S.branch,q:$('q').value,by:$('mine').checked?S.name:''}).then(function(r){
     if(my!==listSeq)return;
     if(!r.length){$('list').innerHTML='<div class="muted">ما فيه إدخالات.</div>';return}
     $('list').innerHTML=r.map(function(e){
       var del=e.status!=='✅';
-      return '<div class="ent'+(del?' del':'')+'" id="e'+e.id+'"><b>'+esc(e.item)+'</b> <span class="q">× '+esc(e.qty)+'</span><br><span class="muted">#'+e.id+' · '+esc(e.by)+' · '+esc(e.time)+(e.edit?' · ✏️ '+esc(e.edit):'')+(del?' · 🗑️ محذوف':'')+'</span>'+
+      return '<div class="ent'+(del?' del':'')+'" id="e'+e.id+'"><b>'+esc(e.item)+'</b> <span class="q">× '+esc(e.qty)+'</span><br><span class="muted">#'+e.id+' · '+esc(e.by)+' · '+esc(e.time)+(e.edit?' · '+esc(e.edit):'')+(del?' · 🗑️ محذوف':'')+'</span>'+
       (del?'':'<div class="acts"><button style="background:#3c6fb5" onclick="editE('+e.id+','+e.qty+')">✏️ تعديل العدد</button><button style="background:#c0392b" onclick="delE('+e.id+')">🗑️ حذف</button></div>')+'</div>';
     }).join('');
-  });
+  },function(e){if(my===listSeq)$('list').innerHTML='<div class="bad">'+esc(e.message||e)+'</div>'});
 }
 function editE(id,q){
   var d=$('e'+id).querySelector('.acts');
-  d.innerHTML='<input type="number" inputmode="decimal" step="any" id="ed'+id+'" value="'+q+'" style="font-size:20px;margin:0"><button style="background:#2e9d4f" onclick="saveE('+id+')">حفظ</button><button style="background:#9a9a9a" onclick="loadList()">إلغاء</button>';
+  d.innerHTML='<input type="text" class="num" inputmode="decimal" id="ed'+id+'" value="'+q+'" style="font-size:20px;margin:0"><button style="background:#2e9d4f" onclick="saveE('+id+')">حفظ</button><button style="background:#9a9a9a" onclick="loadList()">إلغاء</button>';
   $('ed'+id).focus();
 }
 function saveE(id){
